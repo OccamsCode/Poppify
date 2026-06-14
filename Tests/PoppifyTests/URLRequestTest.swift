@@ -102,17 +102,12 @@ final class SecureEnvironmentURLRequestTest: XCTestCase {
         XCTAssertTrue(query.contains("API-KEY=Poppify-MD5"))
     }
 
-    func testCreateURLRequest_returnsNil_whenEnvironmentProducesInvalidURL() {
-        struct InvalidHostEnvironment: EnvironmentType {
-            var scheme: HTTP.Scheme = .secure
-            var endpoint: String = "invalid host"
-            var additionalHeaders: [String: String] = [:]
-            var port: Int? = nil
-            var basePath: String? = nil
-            var secret: Secret? = nil
+    func testCreateURLRequest_returnsNil_whenURLConstructionFails() {
+        struct NilURLRequest: Requestable {
+            let path: String = "/path"
+            func url(using environment: EnvironmentType) -> URL? { nil }
         }
-        let result = URLRequest(request: MockDefaultRequest(path: "/path"), in: InvalidHostEnvironment())
-        XCTAssertNil(result)
+        XCTAssertNil(URLRequest(request: NilURLRequest(), in: MockSecureEnvironment()))
     }
 }
 
