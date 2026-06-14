@@ -45,7 +45,7 @@ public extension HTTPClient {
         completion: @escaping (Result<HTTPClientResponse, Error>) -> Void
     ) -> URLSessionTaskType? {
         
-        guard let urlRequest = URLRequest(request: request, in: environment) else {
+        guard let urlRequest = URLRequest(request: request, in: environment, headerPrecedence: headerPrecedence) else {
             completion(.failure(RequestError.invalidRequest))
             return nil
         }

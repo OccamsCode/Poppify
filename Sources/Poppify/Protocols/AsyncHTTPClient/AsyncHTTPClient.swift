@@ -21,7 +21,7 @@ public protocol AsyncHTTPClient: AsyncHTTPClientType {
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 public extension AsyncHTTPClient {
     func asyncRequest(with request: Requestable) async throws -> HTTPClientResponse {
-        guard let urlRequest = await URLRequest(request: request, in: environment) else {
+        guard let urlRequest = await URLRequest(request: request, in: environment, headerPrecedence: headerPrecedence) else {
             throw RequestError.invalidRequest
         }
         

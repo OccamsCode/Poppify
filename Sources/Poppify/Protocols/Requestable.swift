@@ -78,14 +78,15 @@ public extension Requestable {
         urlComponents.scheme = environment.scheme.rawValue
         urlComponents.host = environment.endpoint
         urlComponents.port = environment.port
-        urlComponents.path = [environment.basePath, path].compactMap { $0 }.joined()
-        
+        let normalizedPath = path.hasPrefix("/") ? path : "/\(path)"
+        urlComponents.path = [environment.basePath, normalizedPath].compactMap { $0 }.joined()
+
         if !parameters.isEmpty {
             urlComponents.queryItems = parameters
         }
 
         if case let .queryItem(item) = environment.secret {
-            urlComponents.queryItems?.append(item)
+            urlComponents.queryItems = (urlComponents.queryItems ?? []) + [item]
         }
 
         return urlComponents.url

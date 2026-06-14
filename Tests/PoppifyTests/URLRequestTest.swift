@@ -93,6 +93,27 @@ final class SecureEnvironmentURLRequestTest: XCTestCase {
         )
         XCTAssertEqual(result.value(forHTTPHeaderField: "X-API-KEY"), "from-secret")
     }
+
+    func testCreateURLRequest_queryItemSecret_isIncludedInURL_whenParametersIsEmpty() throws {
+        let result = try XCTUnwrap(
+            URLRequest(request: MockDefaultRequest(path: "/path"), in: MockUnsecureEnvironment())
+        )
+        let query = try XCTUnwrap(result.url?.query)
+        XCTAssertTrue(query.contains("API-KEY=Poppify-MD5"))
+    }
+
+    func testCreateURLRequest_returnsNil_whenEnvironmentProducesInvalidURL() {
+        struct InvalidHostEnvironment: EnvironmentType {
+            var scheme: HTTP.Scheme = .secure
+            var endpoint: String = "invalid host"
+            var additionalHeaders: [String: String] = [:]
+            var port: Int? = nil
+            var basePath: String? = nil
+            var secret: Secret? = nil
+        }
+        let result = URLRequest(request: MockDefaultRequest(path: "/path"), in: InvalidHostEnvironment())
+        XCTAssertNil(result)
+    }
 }
 
 private struct MockHeadRequest: Requestable {
