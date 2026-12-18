@@ -27,7 +27,7 @@
 import Foundation
 
 /// A simple value which conforms to `EnvironmentType` and contains a `debugDescription` for debugging purposes.
-public struct EnvironmentInfo: EnvironmentType, CustomDebugStringConvertible {
+public struct EnvironmentInfo: EnvironmentType, CustomDebugStringConvertible, Sendable {
 
     public let scheme: HTTP.Scheme
     public let endpoint: String

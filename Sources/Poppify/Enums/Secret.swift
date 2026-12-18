@@ -27,7 +27,7 @@
 import Foundation
 
 /// A value that represents a request secret either as a query item or in a HTTP header
-public enum Secret {
+public enum Secret: Sendable {
     
     /// A secret stored in a URL query item
     case queryItem(_ item: URLQueryItem)
