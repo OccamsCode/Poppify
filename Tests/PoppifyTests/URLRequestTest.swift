@@ -102,6 +102,22 @@ final class SecureEnvironmentURLRequestTest: XCTestCase {
         XCTAssertTrue(query.contains("API-KEY=Poppify-MD5"))
     }
 
+    func testCreateURLRequest_emptyPath_keepsBasePathUnchanged() throws {
+        let environment = EnvironmentInfo(scheme: .secure, endpoint: "example.com", basePath: "/graphql")
+
+        let result = try XCTUnwrap(URLRequest(request: MockDefaultRequest(path: ""), in: environment))
+
+        XCTAssertEqual(result.url?.absoluteString, "https://example.com/graphql")
+    }
+
+    func testCreateURLRequest_pathWithoutLeadingSlash_joinsToBasePath() throws {
+        let environment = EnvironmentInfo(scheme: .secure, endpoint: "example.com", basePath: "/v2")
+
+        let result = try XCTUnwrap(URLRequest(request: MockDefaultRequest(path: "posts"), in: environment))
+
+        XCTAssertEqual(result.url?.absoluteString, "https://example.com/v2/posts")
+    }
+
     func testCreateURLRequest_returnsNil_whenURLConstructionFails() {
         struct NilURLRequest: Requestable {
             let path: String = "/path"

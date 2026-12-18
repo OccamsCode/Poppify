@@ -78,7 +78,8 @@ public extension Requestable {
         urlComponents.scheme = environment.scheme.rawValue
         urlComponents.host = environment.endpoint
         urlComponents.port = environment.port
-        let normalizedPath = path.hasPrefix("/") ? path : "/\(path)"
+        // An empty path means the base path itself, so it mustn't gain a trailing slash.
+        let normalizedPath = path.isEmpty || path.hasPrefix("/") ? path : "/\(path)"
         urlComponents.path = [environment.basePath, normalizedPath].compactMap { $0 }.joined()
 
         if !parameters.isEmpty {
