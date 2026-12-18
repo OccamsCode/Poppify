@@ -29,7 +29,7 @@
 ///
 /// The `environment.secret` header, if present, always takes the highest priority
 /// regardless of this setting.
-public enum HeaderPrecedence {
+public enum HeaderPrecedence: Sendable {
 
     /// Environment headers are applied after request headers, overwriting any conflicting keys.
     ///

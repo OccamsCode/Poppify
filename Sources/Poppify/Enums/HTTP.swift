@@ -36,7 +36,7 @@ public enum HTTP {
         ///
         ///     let accept: HTTP.Header.Key = "Accept"
         ///
-        public struct Key: ExpressibleByStringInterpolation {
+        public struct Key: ExpressibleByStringInterpolation, Sendable {
             let rawValue: String
             
             /// Creates a HTTP Header Key with the given value.
@@ -53,7 +53,7 @@ public enum HTTP {
         ///
         ///     let accept: HTTP.Header.Value = "application/json"
         ///
-        public struct Value: ExpressibleByStringInterpolation {
+        public struct Value: ExpressibleByStringInterpolation, Sendable {
             let rawValue: String
             
             /// Creates a HTTP Header Value with the given value.
@@ -69,7 +69,7 @@ public enum HTTP {
     ///
     /// - `secure`: secure connections via HTTPS.
     /// - `unsecure`: unsecure connections via HTTP.
-    public enum Scheme: String {
+    public enum Scheme: String, Sendable {
         /// secure connections/HTTPS.
         case secure = "https"
         ///  unsecure connections/HTTP.
@@ -79,7 +79,7 @@ public enum HTTP {
     /// A namespace for the various types of HTTP methods possible
     ///
     ///  For more information, see [HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
-    public enum Method: String {
+    public enum Method: String, Sendable {
         
         /// The `GET` method requests a representation of the specified resource. Requests using `GET` should only retrieve data.
         case GET

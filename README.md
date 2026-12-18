@@ -26,7 +26,7 @@ To install Poppify via Xcode:
 Alternatively, you may add Poppify directly to your `Package.swift` file:
 
 ```swift
-.package(url: "https://github.com/OccamsCode/Poppify/", from: "1.1.0")
+.package(url: "https://github.com/OccamsCode/Poppify/", from: "1.2.0")
 ```
 
 ## Usage
@@ -51,6 +51,8 @@ The `EnvironmentType` protocol defines the characteristics of a network environm
 - API secret handling (header or query parameter)
 
 Poppify provides a concrete implementation, `EnvironmentInfo`, which satisfies `EnvironmentType` and can be used directly. Custom environments may also be defined by conforming to the protocol.
+
+`EnvironmentInfo` and the other value types, such as `Secret` and `HTTP.Method`, are `Sendable`, so they can be shared safely between tasks and actors.
 
 ```swift
 let testEnvironment = EnvironmentInfo(
