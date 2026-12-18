@@ -34,6 +34,13 @@ final class AsyncClientTests: XCTestCase {
         environment = nil
     }
 
+    func test_AsyncClient_InvalidURL_ReturnsInvalidRequestError() async {
+        await XCTAssertThrowsErrorAsync(
+            try await sut.asyncRequest(with: MockInvalidRequestable()),
+            RequestError.invalidRequest
+        )
+    }
+
     func test_AsyncClient_NoData_NoResponse_ErrorResponse() async {
 
         // Given

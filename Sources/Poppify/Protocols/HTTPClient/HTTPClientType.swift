@@ -29,10 +29,17 @@ import Foundation
 public typealias HTTPClientResponse = (data: Data, httpURLResponse: HTTPURLResponse)
 
 public protocol HTTPClientType {
-    
+
     /// The environment in which the HTTP client operates, containing base URLs and other configurations.
     var environment: EnvironmentType { get }
-    
+
     /// The session in which the request is executed. This session is responsible for managing HTTP tasks and connections.
     var urlSession: URLSessionType { get }
+
+    /// Controls which headers win when request and environment define the same key.
+    var headerPrecedence: HeaderPrecedence { get }
+}
+
+public extension HTTPClientType {
+    var headerPrecedence: HeaderPrecedence { .environmentOverRequest }
 }

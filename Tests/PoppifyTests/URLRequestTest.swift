@@ -93,6 +93,38 @@ final class SecureEnvironmentURLRequestTest: XCTestCase {
         )
         XCTAssertEqual(result.value(forHTTPHeaderField: "X-API-KEY"), "from-secret")
     }
+
+    func testCreateURLRequest_queryItemSecret_isIncludedInURL_whenParametersIsEmpty() throws {
+        let result = try XCTUnwrap(
+            URLRequest(request: MockDefaultRequest(path: "/path"), in: MockUnsecureEnvironment())
+        )
+        let query = try XCTUnwrap(result.url?.query)
+        XCTAssertTrue(query.contains("API-KEY=Poppify-MD5"))
+    }
+
+    func testCreateURLRequest_emptyPath_keepsBasePathUnchanged() throws {
+        let environment = EnvironmentInfo(scheme: .secure, endpoint: "example.com", basePath: "/graphql")
+
+        let result = try XCTUnwrap(URLRequest(request: MockDefaultRequest(path: ""), in: environment))
+
+        XCTAssertEqual(result.url?.absoluteString, "https://example.com/graphql")
+    }
+
+    func testCreateURLRequest_pathWithoutLeadingSlash_joinsToBasePath() throws {
+        let environment = EnvironmentInfo(scheme: .secure, endpoint: "example.com", basePath: "/v2")
+
+        let result = try XCTUnwrap(URLRequest(request: MockDefaultRequest(path: "posts"), in: environment))
+
+        XCTAssertEqual(result.url?.absoluteString, "https://example.com/v2/posts")
+    }
+
+    func testCreateURLRequest_returnsNil_whenURLConstructionFails() {
+        struct NilURLRequest: Requestable {
+            let path: String = "/path"
+            func url(using environment: EnvironmentType) -> URL? { nil }
+        }
+        XCTAssertNil(URLRequest(request: NilURLRequest(), in: MockSecureEnvironment()))
+    }
 }
 
 private struct MockHeadRequest: Requestable {

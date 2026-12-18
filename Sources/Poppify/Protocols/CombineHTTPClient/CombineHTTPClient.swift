@@ -21,7 +21,8 @@ public protocol CombineHTTPClient: CombineHTTPClientType {
 public extension CombineHTTPClient {
     func publisherRequest(with request: Requestable) -> AnyPublisher<HTTPClientResponse, Error> {
         guard let urlRequest = URLRequest(request: request,
-                                          in: environment) else {
+                                          in: environment,
+                                          headerPrecedence: headerPrecedence) else {
             return Fail(error: RequestError.invalidRequest)
                 .eraseToAnyPublisher()
         }
